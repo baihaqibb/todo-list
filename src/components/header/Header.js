@@ -9,12 +9,12 @@ const Header = () => {
     el(
       "div",
       { classList: ["logo"] },
-      el("img", { classList: ["logo--icon"], src: notebook, alt: "Logo" }),
+      el("img", { classList: ["logo__icon"], src: notebook, alt: "Logo" }),
       el("div", {
-        classList: ["logo--text", "primary"],
+        classList: ["logo__text", "primary"],
         text: "Miaw",
       }),
-      el("div", { classList: ["logo--text"], text: "Notes" }),
+      el("div", { classList: ["logo__text"], text: "Notes" }),
     ),
   );
 };

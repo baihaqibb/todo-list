@@ -15,18 +15,19 @@
   cursor: pointer;
 }
 
-.logo--icon {
+.logo__icon {
   width: 64px;
   margin-right: 8px;
 }
 
-.logo--text,
-.logo--text * {
+.logo__text,
+.logo__text * {
   font-family: "Sunny Spells Basic";
   font-size: 48px;
   font-weight: bold;
   letter-spacing: 2px;
 }
-.logo--text.primary {
+
+.primary {
   color: var(--primary);
 }
