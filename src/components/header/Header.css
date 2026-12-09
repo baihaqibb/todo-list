@@ -1,0 +1,32 @@
+.header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 8px 32px;
+  background-color: var(--bg-300);
+  box-shadow: 0 64px 128px hsl(0, 0%, 0%, 0.1);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: black;
+  cursor: pointer;
+}
+
+.logo--icon {
+  width: 64px;
+  margin-right: 8px;
+}
+
+.logo--text,
+.logo--text * {
+  font-family: "Sunny Spells Basic";
+  font-size: 48px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+.logo--text.primary {
+  color: var(--primary);
+}
