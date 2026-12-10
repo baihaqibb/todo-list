@@ -13,7 +13,10 @@ const Content = () => {
       el(
         "div",
         { classList: ["content__header"] },
-        el("h1", { classList: ["content__title"], text: "All tasks" }),
+        el("h1", {
+          classList: ["content__title"],
+          text: "All tasks",
+        }),
         el(
           "button",
           { classList: ["content__button"] },
