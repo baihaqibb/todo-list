@@ -1,11 +1,18 @@
-const el = (tag, { classList = [], text, src, alt }, ...children) => {
+const el = (
+  tag,
+  { classList = [], id, text, src, alt, inputType, labelFor },
+  ...children
+) => {
   const e = document.createElement(tag);
   classList.forEach((c) => {
     e.classList.add(c);
   });
-  e.textContent = text;
-  e.src = src;
-  e.alt = alt ? alt : "";
+  if (id) e.id = id;
+  if (text) e.textContent = text;
+  if (src) e.src = src;
+  if (alt) e.alt = alt;
+  if (inputType) e.type = inputType;
+  if (labelFor) e.htmlFor = labelFor;
   children.forEach((c) => {
     e.appendChild(c);
   });
