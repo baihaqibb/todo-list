@@ -1,0 +1,85 @@
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 64px 16px 16px 16px;
+  background-color: var(--bg-200);
+  box-shadow: -32px 0 64px hsl(0, 0%, 0%, 0.05);
+}
+
+.details__name {
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.details__badges {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+}
+
+.details__desc {
+  font-size: 16px;
+  max-height: 5lh;
+  overflow-y: auto;
+}
+
+.details__date {
+  display: flex;
+  opacity: 0.7;
+  gap: 8px;
+}
+
+.details__icon {
+  max-width: 16px;
+}
+
+.details__button-group {
+  margin-left: auto;
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+}
+.details__btn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+}
+.details__btn:hover {
+  background-color: hsl(0, 0%, 0%, 0.1);
+}
+.details__btn:active {
+  background-color: hsl(0, 0%, 0%, 0.2);
+}
+
+.badge {
+  border: 2px solid var(--neutral);
+  border-radius: 16px;
+  padding: 4px 8px;
+  font-weight: 500;
+}
+
+.badge--low {
+  border: 2px solid hsl(120, 61%, 45%);
+  background-color: limegreen;
+  color: white;
+}
+
+.badge--med {
+  border: 2px solid hsl(43, 74%, 44%);
+  background-color: goldenrod;
+  color: white;
+}
+
+.badge--high {
+  border: 2px solid hsl(9, 100%, 59%);
+  background-color: tomato;
+  color: white;
+}

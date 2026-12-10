@@ -33,8 +33,3 @@ body {
   grid-template-columns: max(200px, 15%) 1fr max(250px, 25%);
   background-color: var(--bg-100);
 }
-
-.temp {
-  background-color: var(--bg-200);
-  box-shadow: -32px 0 64px hsl(0, 0%, 0%, 0.05);
-}
