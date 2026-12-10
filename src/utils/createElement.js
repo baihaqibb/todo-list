@@ -5,7 +5,7 @@ const el = (tag, { classList = [], text, src, alt }, ...children) => {
   });
   e.textContent = text;
   e.src = src;
-  e.alt = alt;
+  e.alt = alt ? alt : "";
   children.forEach((c) => {
     e.appendChild(c);
   });

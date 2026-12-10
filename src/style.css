@@ -30,5 +30,6 @@ body {
   height: 100vh;
   display: grid;
   grid-template-rows: auto 1fr auto;
+  grid-template-columns: max(250px, 20%) 1fr;
   background-color: var(--bg-100);
 }
