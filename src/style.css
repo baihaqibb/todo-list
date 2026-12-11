@@ -30,6 +30,16 @@ body {
   height: 100vh;
   display: grid;
   grid-template-rows: auto 1fr auto;
-  grid-template-columns: max(200px, 15%) 1fr max(250px, 25%);
   background-color: var(--bg-100);
+}
+
+.app-container {
+  display: grid;
+  grid-template-columns: max(200px, 15%) 1fr max(250px, 25%);
+  width: 100vw;
+}
+
+.app-container:has(.details.hidden) .content,
+.app-container:not(:has(.details)) .content {
+  grid-column: span 2;
 }

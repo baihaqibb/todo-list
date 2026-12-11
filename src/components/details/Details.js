@@ -7,7 +7,7 @@ import trashCanOutline from "../../assets/icons/trash-can-outline.svg";
 const Details = () => {
   return el(
     "div",
-    { classList: ["details"] },
+    { classList: ["details", "hidden"] },
     el("div", { classList: ["details__name"], text: "New Task" }),
     el("div", { classList: ["details__badges"] }, Badge("Low"), Badge("Work")),
     el("div", {

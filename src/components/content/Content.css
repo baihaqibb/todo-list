@@ -1,5 +1,5 @@
 .content {
-  padding: 0 32px;
+  padding: 0 64px;
   min-width: 0;
   overflow: auto;
 }
@@ -44,9 +44,8 @@
   list-style: none;
   margin: 0 0 16px 0;
   padding: 0;
-  max-width: 800px;
+  max-width: 1000px;
   width: 100%;
-  margin: 0 auto;
 }
 
 .content__button:hover {

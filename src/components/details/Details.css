@@ -6,6 +6,9 @@
   background-color: var(--bg-200);
   box-shadow: -32px 0 64px hsl(0, 0%, 0%, 0.05);
 }
+.details.hidden {
+  display: none;
+}
 
 .details__name {
   font-size: 24px;
