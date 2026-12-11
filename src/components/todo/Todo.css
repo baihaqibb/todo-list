@@ -8,6 +8,7 @@
   background-color: var(--bg-200);
   border-radius: 16px;
   border: 2px solid var(--neutral);
+  border-left: 16px solid var(--neutral);
   box-shadow: 0 16px 32px hsl(0, 0%, 0%, 0.1);
 }
 .todo:hover {
@@ -17,8 +18,19 @@
   background-color: hsl(0, 0%, 80%);
 }
 
+.todo--low {
+  border-left: 16px solid limegreen;
+}
+.todo--med {
+  border-left: 16px solid goldenrod;
+}
+.todo--high {
+  border-left: 16px solid tomato;
+}
+
 .todo--selected {
-  border: 2px solid var(--primary);
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
 }
 
 .todo__main {

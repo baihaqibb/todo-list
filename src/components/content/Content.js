@@ -25,8 +25,9 @@ const Content = () => {
         ),
       ),
       Todo("New Task"),
-      Todo("New Task 2", true),
-      Todo("New Task 3"),
+      Todo("New Task 2", { checked: true, priority: 1 }),
+      Todo("New Task 3", { priority: 2 }),
+      Todo("New Task 4", { priority: 3 }),
     ),
   );
 

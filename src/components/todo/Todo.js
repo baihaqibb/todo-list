@@ -4,10 +4,23 @@ import checkboxBlank from "../../assets/icons/checkbox-blank-outline.svg";
 import checkboxMarked from "../../assets/icons/checkbox-marked-outline.svg";
 import clockOutline from "../../assets/icons/clock-outline.svg";
 
-const Todo = (name, checked) => {
+const Todo = (name, { checked, priority } = {}) => {
+  const classList = ["todo"];
+  if (checked) classList.push("todo--checked");
+  switch (priority) {
+    case 1:
+      classList.push("todo--low");
+      break;
+    case 2:
+      classList.push("todo--med");
+      break;
+    case 3:
+      classList.push("todo--high");
+      break;
+  }
   const todoEl = el(
     "li",
-    { classList: ["todo", checked && "todo--checked"] },
+    { classList },
     el(
       "div",
       { classList: ["todo__main"] },
