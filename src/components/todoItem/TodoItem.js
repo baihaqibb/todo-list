@@ -3,6 +3,7 @@ import el from "../../utils/createElement.js";
 import checkboxBlank from "../../assets/icons/checkbox-blank-outline.svg";
 import checkboxMarked from "../../assets/icons/checkbox-marked-outline.svg";
 import clockOutline from "../../assets/icons/clock-outline.svg";
+import archiveOutline from "../../assets/icons/archive-outline.svg";
 
 const TodoItem = (name, { checked, priority } = {}) => {
   const classList = ["todo-item"];
@@ -41,15 +42,31 @@ const TodoItem = (name, { checked, priority } = {}) => {
     ),
     el(
       "div",
-      { classList: ["todo-item__time"] },
-      el("img", {
-        classList: ["todo-item__clock"],
-        src: clockOutline,
-      }),
-      el("div", {
-        classList: ["todo-item__timedesc"],
-        text: "7d",
-      }),
+      { classList: ["todo-item__info"] },
+      el(
+        "div",
+        { classList: ["todo-item__info-item"] },
+        el("img", {
+          classList: ["todo-item__info-icon"],
+          src: clockOutline,
+        }),
+        el("div", {
+          classList: ["todo-item__info-text"],
+          text: "7d",
+        }),
+      ),
+      el(
+        "div",
+        { classList: ["todo-item__info-item"] },
+        el("img", {
+          classList: ["todo-item__info-icon"],
+          src: archiveOutline,
+        }),
+        el("div", {
+          classList: ["todo-item__info-text"],
+          text: "N/A",
+        }),
+      ),
     ),
   );
 
