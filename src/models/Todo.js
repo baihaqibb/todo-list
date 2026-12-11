@@ -7,7 +7,7 @@ const Todo = ({
   projectId = null,
 }) => {
   return {
-    id: crypto.randomUUID,
+    id: crypto.randomUUID(),
     name,
     desc,
     dueDate,

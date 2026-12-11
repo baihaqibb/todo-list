@@ -4,24 +4,29 @@ import checkboxBlank from "../../assets/icons/checkbox-blank-outline.svg";
 import checkboxMarked from "../../assets/icons/checkbox-marked-outline.svg";
 import clockOutline from "../../assets/icons/clock-outline.svg";
 import archiveOutline from "../../assets/icons/archive-outline.svg";
+import { getState } from "../../utils/store.js";
+import { formatDue } from "../../utils/formatter.js";
 
-const TodoItem = (name, { checked, priority } = {}) => {
+const PRIORITY_CLASS = {
+  1: "todo-item--low",
+  2: "todo-item--med",
+  3: "todo-item--high",
+};
+
+const TodoItem = (data, { selected } = {}) => {
   const classList = ["todo-item"];
-  if (checked) classList.push("todo-item--checked");
-  switch (priority) {
-    case 1:
-      classList.push("todo-item--low");
-      break;
-    case 2:
-      classList.push("todo-item--med");
-      break;
-    case 3:
-      classList.push("todo-item--high");
-      break;
-  }
-  const todoEl = el(
+  if (PRIORITY_CLASS[data.priority])
+    classList.push(PRIORITY_CLASS[data.priority]);
+  if (selected) classList.push("todo-item--selected");
+  if (data.completed) classList.push("todo-item--checked");
+
+  const projectName = data.projectId
+    ? (getState().projects.find((p) => p.id === data.projectId)?.name ?? "N/A")
+    : "N/A";
+
+  return el(
     "li",
-    { classList },
+    { classList, dataset: { id: data.id } },
     el(
       "div",
       { classList: ["todo-item__main"] },
@@ -32,12 +37,12 @@ const TodoItem = (name, { checked, priority } = {}) => {
         },
         el("img", {
           classList: ["todo-item__checkicon"],
-          src: checked ? checkboxMarked : checkboxBlank,
+          src: data.completed ? checkboxMarked : checkboxBlank,
         }),
       ),
       el("label", {
         classList: ["todo-item__name"],
-        text: name,
+        text: data.name,
       }),
     ),
     el(
@@ -52,7 +57,7 @@ const TodoItem = (name, { checked, priority } = {}) => {
         }),
         el("div", {
           classList: ["todo-item__info-text"],
-          text: "7d",
+          text: data.dueDate ? formatDue(data.dueDate) : "N/A",
         }),
       ),
       el(
@@ -64,25 +69,11 @@ const TodoItem = (name, { checked, priority } = {}) => {
         }),
         el("div", {
           classList: ["todo-item__info-text"],
-          text: "N/A",
+          text: projectName,
         }),
       ),
     ),
   );
-
-  todoEl.addEventListener("click", (e) => {
-    const checkbox = e.target.closest(".todo-item__checkbox");
-    if (!checkbox) return;
-
-    const todo = checkbox.closest(".todo-item");
-    todo.classList.toggle("todo-item--checked");
-    const checkicon = checkbox.querySelector(".todo-item__checkicon");
-    checkicon.src = todo.classList.contains("todo-item--checked")
-      ? checkboxMarked
-      : checkboxBlank;
-  });
-
-  return todoEl;
 };
 
 export default TodoItem;

@@ -3,6 +3,9 @@ import el from "../../utils/createElement.js";
 import TodoItem from "../todoItem/TodoItem.js";
 import plus from "../../assets/icons/plus.svg";
 
+//TEMP
+import Todo from "../../models/Todo.js";
+
 const Content = () => {
   const contentEl = el(
     "main",
@@ -24,10 +27,43 @@ const Content = () => {
           el("div", { classList: ["content__text"], text: "Add Task" }),
         ),
       ),
-      TodoItem("New Task"),
-      TodoItem("New Task 2", { checked: true, priority: 1 }),
-      TodoItem("New Task 3", { priority: 2 }),
-      TodoItem("New Task 4", { priority: 3 }),
+      TodoItem(
+        Todo({
+          name: "Hello World",
+          desc: "adsf",
+          dueDate: "2026-12-25",
+          priority: 1,
+          completed: true,
+          projectId: "488e294f-7da4-4d9f-ab98-c6377c323d24",
+        }),
+      ),
+      TodoItem(
+        Todo({
+          name: "Halo Deck",
+          desc: "adsf",
+          dueDate: "2026-12-11",
+          priority: 0,
+          completed: true,
+        }),
+      ),
+      TodoItem(
+        Todo({
+          name: "Hola",
+          desc: "adsf",
+          dueDate: "2026-12-01",
+          priority: 3,
+          completed: true,
+        }),
+      ),
+      TodoItem(
+        Todo({
+          name: "Hi",
+          desc: "adsf",
+          dueDate: "2026-12-31",
+          priority: 2,
+          completed: true,
+        }),
+      ),
     ),
   );
 
