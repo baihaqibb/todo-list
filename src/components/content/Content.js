@@ -1,6 +1,6 @@
 import "./Content.css";
 import el from "../../utils/createElement.js";
-import Todo from "../todo/Todo.js";
+import TodoItem from "../todoItem/TodoItem.js";
 import plus from "../../assets/icons/plus.svg";
 
 const Content = () => {
@@ -24,21 +24,21 @@ const Content = () => {
           el("div", { classList: ["content__text"], text: "Add Task" }),
         ),
       ),
-      Todo("New Task"),
-      Todo("New Task 2", { checked: true, priority: 1 }),
-      Todo("New Task 3", { priority: 2 }),
-      Todo("New Task 4", { priority: 3 }),
+      TodoItem("New Task"),
+      TodoItem("New Task 2", { checked: true, priority: 1 }),
+      TodoItem("New Task 3", { priority: 2 }),
+      TodoItem("New Task 4", { priority: 3 }),
     ),
   );
 
   contentEl.addEventListener("click", (e) => {
-    if (e.target.closest(".todo__checkbox")) return;
-    const todo = e.target.closest(".todo");
+    if (e.target.closest(".todo-item__checkbox")) return;
+    const todo = e.target.closest(".todo-item");
     if (!todo) return;
 
-    const selected = document.querySelector(".todo--selected");
-    todo.classList.toggle("todo--selected");
-    if (selected) selected.classList.remove("todo--selected");
+    const selected = document.querySelector(".todo-item--selected");
+    todo.classList.toggle("todo-item--selected");
+    if (selected) selected.classList.remove("todo-item--selected");
   });
 
   return contentEl;

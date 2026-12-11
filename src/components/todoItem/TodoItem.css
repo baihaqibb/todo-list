@@ -1,4 +1,4 @@
-.todo {
+.todo-item {
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -11,29 +11,29 @@
   border-left: 16px solid var(--neutral);
   box-shadow: 0 16px 32px hsl(0, 0%, 0%, 0.1);
 }
-.todo:hover {
+.todo-item:hover {
   background-color: var(--bg-100);
 }
-.todo:active {
+.todo-item:active {
   background-color: hsl(0, 0%, 80%);
 }
 
-.todo--low {
+.todo-item--low {
   border-left: 16px solid limegreen;
 }
-.todo--med {
+.todo-item--med {
   border-left: 16px solid goldenrod;
 }
-.todo--high {
+.todo-item--high {
   border-left: 16px solid tomato;
 }
 
-.todo--selected {
+.todo-item--selected {
   outline: 2px solid var(--primary);
   outline-offset: -2px;
 }
 
-.todo__main {
+.todo-item__main {
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -41,12 +41,12 @@
   min-width: 0;
 }
 
-.todo--checked .todo__main {
+.todo-item--checked .todo-item__main {
   text-decoration: line-through;
   opacity: 0.5;
 }
 
-.todo__checkbox {
+.todo-item__checkbox {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -59,12 +59,12 @@
   cursor: pointer;
 }
 
-.todo__checkicon {
+.todo-item__checkicon {
   width: 28px;
   height: 28px;
 }
 
-.todo__name {
+.todo-item__name {
   font-weight: 500;
   font-size: 18px;
   white-space: nowrap;
@@ -72,11 +72,11 @@
   text-overflow: ellipsis;
 }
 
-.todo__time {
+.todo-item__time {
   opacity: 0.5;
   flex-shrink: 0;
 }
 
-.todo__timedesc {
+.todo-item__timedesc {
   font-size: 16px;
 }

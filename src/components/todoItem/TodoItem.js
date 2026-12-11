@@ -1,21 +1,21 @@
-import "./Todo.css";
+import "./TodoItem.css";
 import el from "../../utils/createElement.js";
 import checkboxBlank from "../../assets/icons/checkbox-blank-outline.svg";
 import checkboxMarked from "../../assets/icons/checkbox-marked-outline.svg";
 import clockOutline from "../../assets/icons/clock-outline.svg";
 
-const Todo = (name, { checked, priority } = {}) => {
-  const classList = ["todo"];
-  if (checked) classList.push("todo--checked");
+const TodoItem = (name, { checked, priority } = {}) => {
+  const classList = ["todo-item"];
+  if (checked) classList.push("todo-item--checked");
   switch (priority) {
     case 1:
-      classList.push("todo--low");
+      classList.push("todo-item--low");
       break;
     case 2:
-      classList.push("todo--med");
+      classList.push("todo-item--med");
       break;
     case 3:
-      classList.push("todo--high");
+      classList.push("todo-item--high");
       break;
   }
   const todoEl = el(
@@ -23,44 +23,44 @@ const Todo = (name, { checked, priority } = {}) => {
     { classList },
     el(
       "div",
-      { classList: ["todo__main"] },
+      { classList: ["todo-item__main"] },
       el(
         "button",
         {
-          classList: ["todo__checkbox"],
+          classList: ["todo-item__checkbox"],
         },
         el("img", {
-          classList: ["todo__checkicon"],
+          classList: ["todo-item__checkicon"],
           src: checked ? checkboxMarked : checkboxBlank,
         }),
       ),
       el("label", {
-        classList: ["todo__name"],
+        classList: ["todo-item__name"],
         text: name,
       }),
     ),
     el(
       "div",
-      { classList: ["todo__time"] },
+      { classList: ["todo-item__time"] },
       el("img", {
-        classList: ["todo__clock"],
+        classList: ["todo-item__clock"],
         src: clockOutline,
       }),
       el("div", {
-        classList: ["todo__timedesc"],
+        classList: ["todo-item__timedesc"],
         text: "7d",
       }),
     ),
   );
 
   todoEl.addEventListener("click", (e) => {
-    const checkbox = e.target.closest(".todo__checkbox");
+    const checkbox = e.target.closest(".todo-item__checkbox");
     if (!checkbox) return;
 
-    const todo = checkbox.closest(".todo");
-    todo.classList.toggle("todo--checked");
-    const checkicon = checkbox.querySelector(".todo__checkicon");
-    checkicon.src = todo.classList.contains("todo--checked")
+    const todo = checkbox.closest(".todo-item");
+    todo.classList.toggle("todo-item--checked");
+    const checkicon = checkbox.querySelector(".todo-item__checkicon");
+    checkicon.src = todo.classList.contains("todo-item--checked")
       ? checkboxMarked
       : checkboxBlank;
   });
@@ -68,4 +68,4 @@ const Todo = (name, { checked, priority } = {}) => {
   return todoEl;
 };
 
-export default Todo;
+export default TodoItem;
