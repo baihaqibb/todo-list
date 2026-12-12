@@ -30,6 +30,7 @@ const build = () => {
   const cancelBtn = el("button", {
     classList: ["modal__btn"],
     text: "Cancel",
+    attr: { type: "button" },
   });
 
   form = el(

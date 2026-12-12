@@ -1,7 +1,8 @@
 import "./Content.css";
 import el from "../../utils/createElement.js";
 import plus from "../../assets/icons/plus.svg";
-import trashCanOutline from "../../assets/icons/trash-can-outline.svg";
+import pencil from "../../assets/icons/pencil.svg";
+import trashCan from "../../assets/icons/trash-can.svg";
 import {
   deleteProject,
   getState,
@@ -18,6 +19,7 @@ import {
 import { selectViewTitle, selectTodos } from "../../utils/selectors.js";
 import TodoItem from "../../components/todoItem/TodoItem.js";
 import ModalTodo from "../modal/ModalTodo.js";
+import ModalProject from "../modal/ModalProject.js";
 
 const Content = () => {
   const title = el("h1", { classList: ["content__title"] });
@@ -32,10 +34,23 @@ const Content = () => {
     ModalTodo({ projectId: getView().projectId });
   });
 
+  const editBtn = el(
+    "button",
+    { classList: ["content__btn"] },
+    el("img", { classList: ["content__icon"], src: pencil }),
+  );
+  editBtn.addEventListener("click", () => {
+    const { projectId } = getView();
+    if (!projectId) return;
+    const project = getState().projects.find((p) => p.id === projectId);
+    if (!project) return;
+    ModalProject({ project });
+  });
+
   const deleteBtn = el(
     "button",
     { classList: ["content__btn", "content__btn--danger"] },
-    el("img", { classList: ["content__icon"], src: trashCanOutline }),
+    el("img", { classList: ["content__icon"], src: trashCan }),
   );
   deleteBtn.addEventListener("click", () => {
     const { projectId } = getView();
@@ -60,7 +75,9 @@ const Content = () => {
     const buttons = [addBtn];
     const children = [];
 
-    if (view.projectId) buttons.push(deleteBtn);
+    if (view.projectId) {
+      (buttons.push(editBtn), buttons.push(deleteBtn));
+    }
 
     const header = el(
       "div",
