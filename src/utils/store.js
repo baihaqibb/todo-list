@@ -65,7 +65,7 @@ export const addProject = (name) => {
 };
 
 export const updateProject = (id, name) => {
-  const project = state.project.find((p) => p.id === id);
+  const project = state.projects.find((p) => p.id === id);
   if (!project) return;
   project.name = name;
   save();
