@@ -21,7 +21,7 @@ const Content = () => {
       "button",
       { classList: ["content__button"] },
       el("img", { classList: ["content__icon"], src: plus }),
-      el("div", { classList: ["content__text"], text: "Add Text" }),
+      el("div", { classList: ["content__text"], text: "Add Task" }),
     ),
   );
   const list = el("ul", { classList: ["content__list"] });
