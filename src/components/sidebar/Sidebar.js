@@ -73,56 +73,6 @@ const Sidebar = () => {
   return sidebar;
 };
 
-// const dummyData = ["Work", "Chores", "Exercise"];
-
-// const Sidebar = () => {
-//   const sidebarEl = el(
-//     "aside",
-//     { classList: ["sidebar"] },
-//     el(
-//       "ul",
-//       { classList: ["sidebar__section"] },
-//       SidebarItem("All", checkboxMultipleMarked, true),
-//       SidebarItem("Today", calendarToday),
-//       SidebarItem("This Week", calendarWeek),
-//       SidebarItem("Priority", star),
-//     ),
-
-//     el("hr", { classList: ["sidebar__divider"] }),
-
-//     el("h3", { classList: ["sidebar__header"], text: "Your Projects" }),
-
-//     el(
-//       "ul",
-//       { classList: ["sidebar__section"] },
-//       ...dummyData.map((d) => SidebarItem(d)),
-//     ),
-
-//     el(
-//       "button",
-//       { classList: ["sidebar__button"] },
-//       el("img", {
-//         classList: ["sidebar__icon"],
-//         src: plus,
-//         alt: "New Project",
-//       }),
-//       el("div", { classList: ["sidebar__text"], text: "New Project" }),
-//     ),
-//   );
-
-//   sidebarEl.addEventListener("click", (e) => {
-//     const sidebarItem = e.target.closest(".sidebar__item");
-//     if (!sidebarItem) return;
-
-//     const current = document.querySelector(".sidebar__item--current");
-//     if (current) current.classList.remove("sidebar__item--current");
-
-//     sidebarItem.classList.add("sidebar__item--current");
-//   });
-
-//   return sidebarEl;
-// };
-
 const SidebarItem = (text, icon, target, currentView) => {
   const classList = ["sidebar__item"];
   const children = [el("div", { classList: ["sidebar__text"], text })];
