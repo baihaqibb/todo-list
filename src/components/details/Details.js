@@ -14,6 +14,7 @@ import {
 } from "../../utils/view.js";
 import { parseISO } from "date-fns";
 import { formatDue } from "../../utils/formatter.js";
+import ModalTodo from "../modal/ModalTodo.js";
 
 const PRIORITY = { 1: "Low", 2: "Medium", 3: "High" };
 
@@ -42,8 +43,7 @@ const Details = () => {
       el("img", { classList: ["details__btn__icon"], src: circleEditOutline }),
     );
     editBtn.addEventListener("click", () => {
-      // TODO: implement edit function
-      alert("WIP");
+      ModalTodo({ todo, projectId: getView().projectId });
     });
     const deleteBtn = el(
       "button",

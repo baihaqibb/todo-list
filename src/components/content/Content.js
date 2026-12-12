@@ -17,6 +17,7 @@ import {
 } from "../../utils/view.js";
 import { selectViewTitle, selectTodos } from "../../utils/selectors.js";
 import TodoItem from "../../components/todoItem/TodoItem.js";
+import ModalTodo from "../modal/ModalTodo.js";
 
 const Content = () => {
   const title = el("h1", { classList: ["content__title"] });
@@ -28,8 +29,7 @@ const Content = () => {
     el("div", { classList: ["content__text"], text: "Add Task" }),
   );
   addBtn.addEventListener("click", () => {
-    // TODO: implement add task form
-    alert("WIP");
+    ModalTodo({ projectId: getView().projectId });
   });
 
   const deleteBtn = el(

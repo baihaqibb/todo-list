@@ -1,0 +1,170 @@
+.modal {
+  padding: 0;
+  border: none;
+  border-radius: 16px;
+  background-color: var(--bg-300);
+  box-shadow: 0px 16px 32px hsl(0, 0%, 0%, 0.1);
+}
+.modal::backdrop {
+  backdrop-filter: blur(4px);
+  background-color: hsl(0, 0%, 0%, 0.25);
+}
+
+.modal__form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px;
+}
+
+.modal__header {
+  margin: 0;
+  font-size: 24px;
+}
+
+.modal__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modal__label {
+  font-weight: 500;
+}
+
+.modal__input,
+.modal__textarea,
+.modal__date,
+.modal__select {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 2px solid var(--neutral);
+  background-color: white;
+  resize: vertical;
+}
+.modal__input:focus,
+.modal__textarea:focus,
+.modal__date:focus,
+.modal__select:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.modal__btn-group {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  justify-content: end;
+}
+
+.modal__btn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  gap: 8px;
+  padding: 8px 16px;
+  border: none;
+  box-shadow: 0 16px 32px hsl(0, 0%, 0%, 0.1);
+  flex-shrink: 0;
+  background-color: var(--neutral);
+  cursor: pointer;
+}
+.modal__btn:hover {
+  background-color: var(--bg-200);
+}
+.modal__btn:active {
+  background-color: var(--bg-100);
+}
+
+.modal__btn--primary {
+  background-color: var(--primary);
+  color: white;
+}
+.modal__btn--primary:hover {
+  background-color: var(--primary-hover);
+}
+.modal__btn--primary:active {
+  background-color: var(--primary-active);
+}
+
+.radio-btn-group {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+}
+
+.radio-btn__input {
+  display: none;
+}
+
+.radio-btn__label {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 2px solid var(--neutral);
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: var(--bg-300);
+  box-shadow: 0px 8px 16px hsl(0, 0%, 0%, 0.1);
+  font-weight: 500;
+}
+.radio-btn__label:hover {
+  background-color: var(--bg-200);
+}
+.radio-btn__label:active {
+  background-color: var(--bg-100);
+}
+.radio-btn__input:checked + .radio-btn__label {
+  background-color: var(--neutral);
+  font-weight: 700;
+}
+.radio-btn__input:checked + .radio-btn__label:hover {
+  background-color: hsl(0, 0%, 65%);
+}
+.radio-btn__input:checked + .radio-btn__label:active {
+  background-color: hsl(0, 0%, 60%);
+}
+
+.radio-btn__label#low {
+  border: 2px solid green;
+}
+.radio-btn__label#med {
+  border: 2px solid goldenrod;
+}
+.radio-btn__label#high {
+  border: 2px solid tomato;
+}
+
+.radio-btn__input:checked + .radio-btn__label#low {
+  background-color: green;
+  color: white;
+}
+.radio-btn__input:checked + .radio-btn__label#med {
+  background-color: goldenrod;
+  color: white;
+}
+.radio-btn__input:checked + .radio-btn__label#high {
+  background-color: tomato;
+  color: white;
+}
+
+.radio-btn__input:checked + .radio-btn__label#low:hover {
+  background-color: hsl(120, 100%, 22%);
+}
+.radio-btn__input:checked + .radio-btn__label#med:hover {
+  background-color: hsl(43, 74%, 44%);
+}
+.radio-btn__input:checked + .radio-btn__label#high:hover {
+  background-color: hsl(9, 100%, 54%);
+}
+
+.radio-btn__input:checked + .radio-btn__label#low:active {
+  background-color: hsl(120, 100%, 20%);
+}
+.radio-btn__input:checked + .radio-btn__label#med:active {
+  background-color: hsl(43, 74%, 39%);
+}
+.radio-btn__input:checked + .radio-btn__label#high:active {
+  background-color: hsl(9, 100%, 44%);
+}
