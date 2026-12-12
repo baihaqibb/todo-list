@@ -7,6 +7,7 @@ import calendar from "../../assets/icons/calendar.svg";
 import circleEditOutline from "../../assets/icons/circle-edit-outline.svg";
 import trashCanOutline from "../../assets/icons/trash-can-outline.svg";
 import { deleteTodo, getState, subscribe } from "../../utils/store.js";
+import { getView } from "../../utils/view.js";
 import {
   getSelectedTodoId,
   selectTodo,
