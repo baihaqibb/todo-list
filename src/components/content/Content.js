@@ -1,83 +1,64 @@
 import "./Content.css";
 import el from "../../utils/createElement.js";
-import TodoItem from "../todoItem/TodoItem.js";
 import plus from "../../assets/icons/plus.svg";
-
-//TEMP
-import Todo from "../../models/Todo.js";
+import { getState, subscribe, updateTodo } from "../../utils/store.js";
+import {
+  getView,
+  getSelectedTodoId,
+  selectTodo,
+  subscribeView,
+} from "../../utils/view.js";
+import { selectViewTitle, selectTodos } from "../../utils/selectors.js";
+import TodoItem from "../../components/todoItem/TodoItem.js";
 
 const Content = () => {
-  const contentEl = el(
-    "main",
-    { classList: ["content"] },
+  const title = el("h1", { classList: ["content__title"] });
+  const header = el(
+    "div",
+    { classList: ["content__header"] },
+    title,
     el(
-      "ul",
-      { classList: ["content__list"] },
-      el(
-        "div",
-        { classList: ["content__header"] },
-        el("h1", {
-          classList: ["content__title"],
-          text: "All tasks",
-        }),
-        el(
-          "button",
-          { classList: ["content__button"] },
-          el("img", { classList: ["content__icon"], src: plus }),
-          el("div", { classList: ["content__text"], text: "Add Task" }),
-        ),
-      ),
-      TodoItem(
-        Todo({
-          name: "Hello World",
-          desc: "adsf",
-          dueDate: "2026-12-25",
-          priority: 1,
-          completed: true,
-          projectId: "488e294f-7da4-4d9f-ab98-c6377c323d24",
-        }),
-      ),
-      TodoItem(
-        Todo({
-          name: "Halo Deck",
-          desc: "adsf",
-          dueDate: "2026-12-11",
-          priority: 0,
-          completed: true,
-        }),
-      ),
-      TodoItem(
-        Todo({
-          name: "Hola",
-          desc: "adsf",
-          dueDate: "2026-12-01",
-          priority: 3,
-          completed: true,
-        }),
-      ),
-      TodoItem(
-        Todo({
-          name: "Hi",
-          desc: "adsf",
-          dueDate: "2026-12-31",
-          priority: 2,
-          completed: true,
-        }),
-      ),
+      "button",
+      { classList: ["content__button"] },
+      el("img", { classList: ["content__icon"], src: plus }),
+      el("div", { classList: ["content__text"], text: "Add Text" }),
     ),
   );
+  const list = el("ul", { classList: ["content__list"] });
+  const content = el("main", { classList: ["content"] }, list);
 
-  contentEl.addEventListener("click", (e) => {
-    if (e.target.closest(".todo-item__checkbox")) return;
-    const todo = e.target.closest(".todo-item");
-    if (!todo) return;
+  const render = () => {
+    const { todos, projects } = getState();
+    const view = getView();
+    const selectedTodoId = getSelectedTodoId();
 
-    const selected = document.querySelector(".todo-item--selected");
-    todo.classList.toggle("todo-item--selected");
-    if (selected) selected.classList.remove("todo-item--selected");
+    title.textContent = selectViewTitle(view, projects);
+    const visible = selectTodos(todos, view);
+    list.replaceChildren(
+      header,
+      ...visible.map((t) => TodoItem(t, { selected: t.id === selectedTodoId })),
+    );
+  };
+
+  content.addEventListener("click", (e) => {
+    const todoItem = e.target.closest(".todo-item");
+    if (!todoItem) return;
+    const id = todoItem.dataset.id;
+
+    if (e.target.closest(".todo-item__checkbox")) {
+      const todo = getState().todos.find((t) => t.id === id);
+      console.log(todo);
+      updateTodo(id, { completed: !todo.completed });
+      return;
+    }
+    selectTodo(getSelectedTodoId() === id ? null : id);
   });
 
-  return contentEl;
+  render();
+  subscribe(render);
+  subscribeView(render);
+
+  return content;
 };
 
 export default Content;
