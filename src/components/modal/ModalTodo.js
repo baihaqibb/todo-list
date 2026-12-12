@@ -1,4 +1,4 @@
-import "./ModalTodo.css";
+import "./Modal.css";
 import el from "../../utils/createElement.js";
 import { addTodo, getState, updateTodo } from "../../utils/store.js";
 

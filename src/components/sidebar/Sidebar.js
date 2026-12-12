@@ -8,6 +8,7 @@ import plus from "../../assets/icons/plus.svg";
 import { getState, subscribe, addProject } from "../../utils/store.js";
 import { getView, setView, subscribeView } from "../../utils/view.js";
 import { add } from "date-fns";
+import ModalProject from "../modal/ModalProject.js";
 
 const MAIN_TABS = [
   { type: "all", label: "All", icon: checkboxMultipleMarked },
@@ -62,8 +63,7 @@ const Sidebar = () => {
   });
 
   newProjectBtn.addEventListener("click", (e) => {
-    const name = prompt("New project name:")?.trim();
-    if (name) addProject(name);
+    ModalProject();
   });
 
   render();
