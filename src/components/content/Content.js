@@ -41,7 +41,7 @@ const Content = () => {
     const { projectId } = getView();
     if (!projectId) return;
     if (!confirm("Are you sure you want to delete this project?")) return;
-    setView("all");
+    setView({ type: "all" });
     deleteProject(projectId);
   });
 

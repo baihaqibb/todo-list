@@ -27,7 +27,7 @@ export const selectTodos = (todos, view) => {
         .sort((a, b) => compareDueDates(a, b) || b.priority - a.priority);
     case "all":
     default:
-      return todos.sort(
+      return [...todos].sort(
         (a, b) => compareDueDates(a, b) || b.priority - a.priority,
       );
   }
@@ -44,6 +44,7 @@ export const selectViewTitle = (view, projects) => {
     case "project":
       return projects.find((p) => p.id === view.projectId)?.name ?? "Project";
     case "all":
+    default:
       return "All Tasks";
   }
 };
