@@ -16,7 +16,7 @@ if (getState().todos.length === 0 && getState().projects.length === 0) {
     desc: "asdf",
     dueDate: "2026-12-25",
     priority: 3,
-    projectId: work,
+    projectId: work.id,
   });
   addTodo({
     name: "Do something",
