@@ -1,29 +1,55 @@
 import "./Content.css";
 import el from "../../utils/createElement.js";
 import plus from "../../assets/icons/plus.svg";
-import { getState, subscribe, updateTodo } from "../../utils/store.js";
+import trashCanOutline from "../../assets/icons/trash-can-outline.svg";
+import {
+  deleteProject,
+  getState,
+  subscribe,
+  updateTodo,
+} from "../../utils/store.js";
 import {
   getView,
   getSelectedTodoId,
   selectTodo,
   subscribeView,
+  setView,
 } from "../../utils/view.js";
 import { selectViewTitle, selectTodos } from "../../utils/selectors.js";
 import TodoItem from "../../components/todoItem/TodoItem.js";
 
 const Content = () => {
   const title = el("h1", { classList: ["content__title"] });
-  const header = el(
-    "div",
-    { classList: ["content__header"] },
-    title,
-    el(
-      "button",
-      { classList: ["content__button"] },
-      el("img", { classList: ["content__icon"], src: plus }),
-      el("div", { classList: ["content__text"], text: "Add Task" }),
-    ),
+
+  const addBtn = el(
+    "button",
+    { classList: ["content__btn", "content__btn--primary"] },
+    el("img", { classList: ["content__icon"], src: plus }),
+    el("div", { classList: ["content__text"], text: "Add Task" }),
   );
+  addBtn.addEventListener("click", () => {
+    // TODO: implement add task form
+    alert("WIP");
+  });
+
+  const deleteBtn = el(
+    "button",
+    { classList: ["content__btn", "content__btn--danger"] },
+    el("img", { classList: ["content__icon"], src: trashCanOutline }),
+  );
+  deleteBtn.addEventListener("click", () => {
+    const { projectId } = getView();
+    if (!projectId) return;
+    if (!confirm("Are you sure you want to delete this project?")) return;
+    setView("all");
+    deleteProject(projectId);
+  });
+
+  const emptyList = el("div", {
+    classList: ["content__empty"],
+    text: "Looks like you don't have any more tasks to do!",
+  });
+
   const list = el("ul", { classList: ["content__list"] });
   const content = el("main", { classList: ["content"] }, list);
 
@@ -31,13 +57,26 @@ const Content = () => {
     const { todos, projects } = getState();
     const view = getView();
     const selectedTodoId = getSelectedTodoId();
+    const buttons = [addBtn];
+    const children = [];
 
+    if (view.projectId) buttons.push(deleteBtn);
+
+    const header = el(
+      "div",
+      { classList: ["content__header"] },
+      title,
+      el("div", { classList: ["content__button-group"] }, ...buttons),
+    );
     title.textContent = selectViewTitle(view, projects);
+    children.push(header);
+
     const visible = selectTodos(todos, view);
-    list.replaceChildren(
-      header,
+    if (visible.length === 0) children.push(emptyList);
+    children.push(
       ...visible.map((t) => TodoItem(t, { selected: t.id === selectedTodoId })),
     );
+    list.replaceChildren(...children);
   };
 
   content.addEventListener("click", (e) => {
