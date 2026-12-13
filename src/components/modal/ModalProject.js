@@ -1,6 +1,6 @@
 import "./Modal.css";
 import el from "../../utils/createElement.js";
-import { getState, addProject, updateProject } from "../../utils/store.js";
+import { addProject, updateProject } from "../../utils/store.js";
 
 let fields, header, submitBtn, form, dialog;
 let editId = null;

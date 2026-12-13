@@ -5,9 +5,8 @@ import calendarToday from "../../assets/icons/calendar-today.svg";
 import calendarWeek from "../../assets/icons/calendar-week.svg";
 import star from "../../assets/icons/star.svg";
 import plus from "../../assets/icons/plus.svg";
-import { getState, subscribe, addProject } from "../../utils/store.js";
+import { getState, subscribe } from "../../utils/store.js";
 import { getView, setView, subscribeView } from "../../utils/view.js";
-import { add } from "date-fns";
 import ModalProject from "../modal/ModalProject.js";
 
 const MAIN_TABS = [
@@ -62,7 +61,7 @@ const Sidebar = () => {
     );
   });
 
-  newProjectBtn.addEventListener("click", (e) => {
+  newProjectBtn.addEventListener("click", () => {
     ModalProject();
   });
 
