@@ -1,2 +1,2 @@
-# Hello World
-this is a template for a project using webpack
+# todo-list
+A mandatory todo list app because why not lol
