@@ -1,0 +1,6 @@
+.footer {
+  text-align: center;
+  padding: 8px;
+  background-color: var(--neutral);
+  grid-column: 1 / 4;
+}

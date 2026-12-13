@@ -1,0 +1,104 @@
+.todo-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 16px 8px 8px;
+  background-color: var(--bg-200);
+  border-radius: 16px;
+  border: 2px solid var(--neutral);
+  border-left: 16px solid var(--neutral);
+  box-shadow: 0 16px 32px hsl(0, 0%, 0%, 0.1);
+  height: 70px;
+}
+.todo-item:hover {
+  background-color: var(--bg-100);
+}
+.todo-item:active {
+  background-color: hsl(0, 0%, 80%);
+}
+
+.todo-item--low {
+  border-left: 16px solid limegreen;
+}
+.todo-item--med {
+  border-left: 16px solid goldenrod;
+}
+.todo-item--high {
+  border-left: 16px solid tomato;
+}
+
+.todo-item--selected {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.todo-item__main {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.todo-item--checked .todo-item__main {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+.todo-item__checkbox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.todo-item__checkicon {
+  width: 28px;
+  height: 28px;
+}
+
+.todo-item__name {
+  font-weight: 500;
+  font-size: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.todo-item__info {
+  display: flex;
+  flex-direction: column;
+  opacity: 0.5;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.todo-item__info-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: end;
+  gap: 4px;
+}
+
+.todo-item__info-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.todo-item__info-text {
+  font-size: 16px;
+  white-space: nowrap;
+  max-width: 10ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

@@ -1,11 +1,6 @@
 import path from "node:path";
 
 export default {
-  mode: "development",
-  devtool: "eval-source-map",
-  devServer: {
-    watchFiles: ["./src/index.html"],
-  },
   entry: "./src/index.html",
   output: {
     module: true,
