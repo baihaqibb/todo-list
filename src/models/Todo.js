@@ -1,6 +1,6 @@
 const Todo = ({
   name,
-  desc = "",
+  desc = '',
   dueDate = null,
   priority = 0,
   completed = false,

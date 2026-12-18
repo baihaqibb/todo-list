@@ -1,7 +1,7 @@
-import Todo from "../models/Todo.js";
-import Project from "../models/Project.js";
+import Todo from '../models/Todo.js';
+import Project from '../models/Project.js';
 
-const KEY = "todo-list";
+const KEY = 'todo-list';
 const subscribers = new Set();
 
 const load = () => {
@@ -11,7 +11,7 @@ const load = () => {
       return data;
     }
   } catch (e) {
-    console.error("Failed to load data:", e);
+    console.error('Failed to load data:', e);
   }
   return null;
 };
@@ -22,7 +22,7 @@ const save = () => {
   try {
     localStorage.setItem(KEY, JSON.stringify(state));
   } catch (e) {
-    console.error("Failed to save data:", e);
+    console.error('Failed to save data:', e);
   }
   subscribers.forEach((fn) => fn());
 };

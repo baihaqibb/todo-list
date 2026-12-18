@@ -1,4 +1,4 @@
-let view = { type: "all" };
+let view = { type: 'all' };
 let selectedTodoId = null;
 const subscribers = new Set();
 

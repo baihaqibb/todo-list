@@ -1,45 +1,45 @@
-import "./Content.css";
-import el from "../../utils/createElement.js";
-import plus from "../../assets/icons/plus.svg";
-import pencil from "../../assets/icons/pencil.svg";
-import trashCan from "../../assets/icons/trash-can.svg";
+import './Content.css';
+import el from '../../utils/createElement.js';
+import plus from '../../assets/icons/plus.svg';
+import pencil from '../../assets/icons/pencil.svg';
+import trashCan from '../../assets/icons/trash-can.svg';
 import {
   deleteProject,
   getState,
   subscribe,
   updateTodo,
-} from "../../utils/store.js";
+} from '../../utils/store.js';
 import {
   getView,
   getSelectedTodoId,
   selectTodo,
   subscribeView,
   setView,
-} from "../../utils/view.js";
-import { selectViewTitle, selectTodos } from "../../utils/selectors.js";
-import TodoItem from "../../components/todoItem/TodoItem.js";
-import ModalTodo from "../modal/ModalTodo.js";
-import ModalProject from "../modal/ModalProject.js";
+} from '../../utils/view.js';
+import { selectViewTitle, selectTodos } from '../../utils/selectors.js';
+import TodoItem from '../../components/todoItem/TodoItem.js';
+import ModalTodo from '../modal/ModalTodo.js';
+import ModalProject from '../modal/ModalProject.js';
 
 const Content = () => {
-  const title = el("h1", { classList: ["content__title"] });
+  const title = el('h1', { classList: ['content__title'] });
 
   const addBtn = el(
-    "button",
-    { classList: ["content__btn", "content__btn--primary"] },
-    el("img", { classList: ["content__icon"], src: plus }),
-    el("div", { classList: ["content__text"], text: "Add Task" }),
+    'button',
+    { classList: ['content__btn', 'content__btn--primary'] },
+    el('img', { classList: ['content__icon'], src: plus }),
+    el('div', { classList: ['content__text'], text: 'Add Task' })
   );
-  addBtn.addEventListener("click", () => {
+  addBtn.addEventListener('click', () => {
     ModalTodo({ projectId: getView().projectId });
   });
 
   const editBtn = el(
-    "button",
-    { classList: ["content__btn"] },
-    el("img", { classList: ["content__icon"], src: pencil }),
+    'button',
+    { classList: ['content__btn'] },
+    el('img', { classList: ['content__icon'], src: pencil })
   );
-  editBtn.addEventListener("click", () => {
+  editBtn.addEventListener('click', () => {
     const { projectId } = getView();
     if (!projectId) return;
     const project = getState().projects.find((p) => p.id === projectId);
@@ -48,25 +48,25 @@ const Content = () => {
   });
 
   const deleteBtn = el(
-    "button",
-    { classList: ["content__btn", "content__btn--danger"] },
-    el("img", { classList: ["content__icon"], src: trashCan }),
+    'button',
+    { classList: ['content__btn', 'content__btn--danger'] },
+    el('img', { classList: ['content__icon'], src: trashCan })
   );
-  deleteBtn.addEventListener("click", () => {
+  deleteBtn.addEventListener('click', () => {
     const { projectId } = getView();
     if (!projectId) return;
-    if (!confirm("Are you sure you want to delete this project?")) return;
-    setView({ type: "all" });
+    if (!confirm('Are you sure you want to delete this project?')) return;
+    setView({ type: 'all' });
     deleteProject(projectId);
   });
 
-  const emptyList = el("div", {
-    classList: ["content__empty"],
+  const emptyList = el('div', {
+    classList: ['content__empty'],
     text: "Looks like you don't have any more tasks to do!",
   });
 
-  const list = el("ul", { classList: ["content__list"] });
-  const content = el("main", { classList: ["content"] }, list);
+  const list = el('ul', { classList: ['content__list'] });
+  const content = el('main', { classList: ['content'] }, list);
 
   const render = () => {
     const { todos, projects } = getState();
@@ -80,10 +80,10 @@ const Content = () => {
     }
 
     const header = el(
-      "div",
-      { classList: ["content__header"] },
+      'div',
+      { classList: ['content__header'] },
       title,
-      el("div", { classList: ["content__button-group"] }, ...buttons),
+      el('div', { classList: ['content__button-group'] }, ...buttons)
     );
     title.textContent = selectViewTitle(view, projects);
     children.push(header);
@@ -91,17 +91,17 @@ const Content = () => {
     const visible = selectTodos(todos, view);
     if (visible.length === 0) children.push(emptyList);
     children.push(
-      ...visible.map((t) => TodoItem(t, { selected: t.id === selectedTodoId })),
+      ...visible.map((t) => TodoItem(t, { selected: t.id === selectedTodoId }))
     );
     list.replaceChildren(...children);
   };
 
-  content.addEventListener("click", (e) => {
-    const todoItem = e.target.closest(".todo-item");
+  content.addEventListener('click', (e) => {
+    const todoItem = e.target.closest('.todo-item');
     if (!todoItem) return;
     const id = todoItem.dataset.id;
 
-    if (e.target.closest(".todo-item__checkbox")) {
+    if (e.target.closest('.todo-item__checkbox')) {
       const todo = getState().todos.find((t) => t.id === id);
       console.log(todo);
       updateTodo(id, { completed: !todo.completed });
