@@ -51,12 +51,12 @@
 
 .content__btn--primary {
   background-color: var(--color-primary);
-  color: white;
+  color: var(--color-primary-content);
 }
 
 .content__btn--danger {
   background-color: tomato;
-  color: white;
+  color: var(--color-error-content);
 }
 
 .content__icon {

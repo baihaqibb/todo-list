@@ -67,7 +67,7 @@
   text-overflow: ellipsis;
 }
 .sidebar__item--current .sidebar__text {
-  color: white;
+  color: var(--color-primary-content);
 }
 
 .sidebar__divider {
