@@ -4,9 +4,11 @@
   justify-content: space-between;
   padding: 8px 32px;
   background-color: var(--color-base-100);
+  border-bottom: 1px solid var(--color-base-300);
   box-shadow: 0 64px 128px hsl(0, 0%, 0%, 0.1);
   position: relative;
   z-index: 1;
+  align-items: center;
 }
 
 .logo {
@@ -35,4 +37,30 @@
 }
 .logo__text--primary {
   color: var(--color-primary);
+}
+
+.header__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-base-100);
+  border: none;
+  cursor: pointer;
+  border-radius: 100%;
+  width: 48px;
+  height: 48px;
+}
+.header__btn:hover {
+  filter: brightness(0.9);
+}
+.header__btn:active {
+  filter: brightness(0.8);
+}
+
+.header__icon {
+  width: 32px;
+  height: 32px;
+}
+:root[data-theme='dark'] .header__icon {
+  filter: invert();
 }
