@@ -14,8 +14,8 @@ import {
   subscribeView,
 } from '../../utils/view.js';
 import { parseISO } from 'date-fns';
-import { formatDue } from '../../utils/formatter.js';
-import ModalTodo from '../modal/ModalTodo.js';
+import { formatDue } from '../../utils/formatDate.js';
+import ModalTodo from '../Modal/ModalTodo.js';
 
 const PRIORITY = { 1: 'Low', 2: 'Medium', 3: 'High' };
 

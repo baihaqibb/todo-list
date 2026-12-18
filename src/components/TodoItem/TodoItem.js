@@ -5,7 +5,7 @@ import checkboxMarked from '../../assets/icons/checkbox-marked-outline.svg';
 import clockOutline from '../../assets/icons/clock-outline.svg';
 import archiveOutline from '../../assets/icons/archive-outline.svg';
 import { getState } from '../../utils/store.js';
-import { formatDue } from '../../utils/formatter.js';
+import { formatDue } from '../../utils/formatDate.js';
 
 const PRIORITY_CLASS = {
   1: 'todo-item--low',

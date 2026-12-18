@@ -17,9 +17,9 @@ import {
   setView,
 } from '../../utils/view.js';
 import { selectViewTitle, selectTodos } from '../../utils/selectors.js';
-import TodoItem from '../../components/todoItem/TodoItem.js';
-import ModalTodo from '../modal/ModalTodo.js';
-import ModalProject from '../modal/ModalProject.js';
+import TodoItem from '../TodoItem/TodoItem.js';
+import ModalTodo from '../Modal/ModalTodo.js';
+import ModalProject from '../Modal/ModalProject.js';
 
 const Content = () => {
   const title = el('h1', { classList: ['content__title'] });

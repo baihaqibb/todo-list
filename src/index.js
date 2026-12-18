@@ -1,10 +1,10 @@
 import './style.css';
 import el from './utils/createElement.js';
-import Header from './components/header/Header.js';
-import Sidebar from './components/sidebar/Sidebar.js';
-import Content from './components/content/Content.js';
-import Details from './components/details/Details.js';
-import Footer from './components/footer/Footer.js';
+import Header from './components/Header/Header.js';
+import Sidebar from './components/Sidebar/Sidebar.js';
+import Content from './components/Content/Content.js';
+import Details from './components/Details/Details.js';
+import Footer from './components/Footer/Footer.js';
 
 document.body.replaceChildren(
   Header(),

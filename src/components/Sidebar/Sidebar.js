@@ -7,7 +7,7 @@ import star from '../../assets/icons/star.svg';
 import plus from '../../assets/icons/plus.svg';
 import { getState, subscribe } from '../../utils/store.js';
 import { getView, setView, subscribeView } from '../../utils/view.js';
-import ModalProject from '../modal/ModalProject.js';
+import ModalProject from '../Modal/ModalProject.js';
 
 const MAIN_TABS = [
   { type: 'all', label: 'All', icon: checkboxMultipleMarked },
