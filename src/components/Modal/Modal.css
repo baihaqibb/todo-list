@@ -2,7 +2,7 @@
   padding: 0;
   border: none;
   border-radius: 16px;
-  background-color: var(--bg-300);
+  background-color: var(--color-base-300);
   box-shadow: 0px 16px 32px hsl(0, 0%, 0%, 0.1);
 }
 .modal::backdrop {
@@ -38,15 +38,19 @@
 .modal__select {
   padding: 8px 16px;
   border-radius: 8px;
-  border: 2px solid var(--neutral);
-  background-color: white;
+  border: 2px solid
+    light-dark(
+      oklch(21% 0.006 285.885 / 0.25),
+      oklch(97.807% 0.029 256.847 / 0.25)
+    );
+  background-color: var(--color-base-300);
   resize: vertical;
 }
 .modal__input:focus,
 .modal__textarea:focus,
 .modal__date:focus,
 .modal__select:focus {
-  outline: 2px solid var(--primary);
+  outline: 2px solid var(--color-primary);
   outline-offset: -2px;
 }
 
@@ -69,30 +73,26 @@
   box-shadow: 0 16px 32px hsl(0, 0%, 0%, 0.1);
   flex-shrink: 0;
   font-weight: 500;
-  background-color: var(--neutral);
+  background-color: var(--color-neutral);
+  color: var(--color-neutral-content);
   cursor: pointer;
 }
 .modal__btn:hover {
-  background-color: hsl(0, 0%, 65%);
+  filter: brightness(0.9);
 }
 .modal__btn:active {
-  background-color: hsl(0, 0%, 60%);
+  filter: brightness(0.8);
 }
 
 .modal__btn--primary {
-  background-color: var(--primary);
-  color: white;
-}
-.modal__btn--primary:hover {
-  background-color: var(--primary-hover);
-}
-.modal__btn--primary:active {
-  background-color: var(--primary-active);
+  background-color: var(--color-primary);
+  color: var(--color-primary-content);
 }
 
 .radio-btn-group {
   display: flex;
   flex-direction: row;
+  align-items: center;
   gap: 8px;
 }
 
@@ -103,69 +103,52 @@
 .radio-btn__label {
   display: inline-block;
   padding: 8px 16px;
-  border: 2px solid var(--neutral);
+  border: 2px solid
+    light-dark(
+      oklch(21% 0.006 285.885 / 0.25),
+      oklch(97.807% 0.029 256.847 / 0.25)
+    );
   border-radius: 8px;
   cursor: pointer;
-  background-color: var(--bg-300);
+  background-color: var(--color-base-300);
   box-shadow: 0px 8px 16px hsl(0, 0%, 0%, 0.1);
   font-weight: 500;
 }
 .radio-btn__label:hover {
-  background-color: var(--bg-200);
+  filter: brightness(0.9);
 }
 .radio-btn__label:active {
-  background-color: var(--bg-100);
+  filter: brightness(0.8);
 }
 .radio-btn__input:checked + .radio-btn__label {
-  background-color: var(--neutral);
+  background-color: var(--color-neutral);
+  color: var(--color-neutral-content);
+  border: var(--color-neutral);
   font-weight: 700;
-}
-.radio-btn__input:checked + .radio-btn__label:hover {
-  background-color: hsl(0, 0%, 65%);
-}
-.radio-btn__input:checked + .radio-btn__label:active {
-  background-color: hsl(0, 0%, 60%);
 }
 
 .radio-btn__label#low {
-  border: 2px solid green;
+  border: 2px solid var(--color-success);
+  color: var(--color-success);
 }
 .radio-btn__label#med {
-  border: 2px solid goldenrod;
+  border: 2px solid var(--color-warning);
+  color: var(--color-warning);
 }
 .radio-btn__label#high {
-  border: 2px solid tomato;
+  border: 2px solid var(--color-error);
+  color: var(--color-error);
 }
 
 .radio-btn__input:checked + .radio-btn__label#low {
-  background-color: green;
-  color: white;
+  background-color: var(--color-success);
+  color: var(--color-success-content);
 }
 .radio-btn__input:checked + .radio-btn__label#med {
   background-color: goldenrod;
-  color: white;
+  color: var(--color-warning-content);
 }
 .radio-btn__input:checked + .radio-btn__label#high {
   background-color: tomato;
-  color: white;
-}
-
-.radio-btn__input:checked + .radio-btn__label#low:hover {
-  background-color: hsl(120, 100%, 22%);
-}
-.radio-btn__input:checked + .radio-btn__label#med:hover {
-  background-color: hsl(43, 74%, 44%);
-}
-.radio-btn__input:checked + .radio-btn__label#high:hover {
-  background-color: hsl(9, 100%, 54%);
-}
-
-.radio-btn__input:checked + .radio-btn__label#low:active {
-  background-color: hsl(120, 100%, 20%);
-}
-.radio-btn__input:checked + .radio-btn__label#med:active {
-  background-color: hsl(43, 74%, 39%);
-}
-.radio-btn__input:checked + .radio-btn__label#high:active {
-  background-color: hsl(9, 100%, 44%);
+  color: var(--color-error-content);
 }

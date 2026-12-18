@@ -39,19 +39,18 @@
   border: none;
   box-shadow: 0 16px 32px hsl(0, 0%, 0%, 0.1);
   flex-shrink: 0;
-  background-color: var(--bg-300);
+  background-color: var(--color-neutral);
   cursor: pointer;
 }
-
 .content__btn:hover {
-  background-color: var(--bg-200);
+  filter: brightness(0.9);
 }
 .content__btn:active {
-  background-color: var(--bg-100);
+  filter: brightness(0.8);
 }
 
 .content__btn--primary {
-  background-color: var(--primary);
+  background-color: var(--color-primary);
   color: white;
 }
 
@@ -60,26 +59,11 @@
   color: white;
 }
 
-.content__btn--primary:hover {
-  background-color: var(--primary-hover);
-}
-.content__btn--primary:active {
-  background-color: var(--primary-active);
-}
-
-.content__btn--danger:hover {
-  background-color: hsl(9, 100%, 54%);
-}
-.content__btn--danger:active {
-  background-color: hsl(9, 100%, 44%);
-}
-
 .content__icon {
   width: 26px;
   height: 26px;
 }
-.content__btn--primary .content__icon,
-.content__btn--danger .content__icon {
+.content__btn .content__icon {
   filter: invert();
 }
 

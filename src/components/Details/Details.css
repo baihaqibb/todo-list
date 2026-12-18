@@ -3,7 +3,7 @@
   flex-direction: column;
   gap: 16px;
   padding: 64px 16px 16px 16px;
-  background-color: var(--bg-200);
+  background-color: var(--color-base-200);
   box-shadow: -32px 0 64px hsl(0, 0%, 0%, 0.05);
 }
 .details.hidden {
@@ -40,7 +40,10 @@
 }
 
 .details__icon {
-  max-width: 16px;
+  width: 16px;
+}
+:root[data-theme='dark'] .details__icon {
+  filter: invert();
 }
 
 .details__button-group {
@@ -58,21 +61,24 @@
   height: 36px;
   border-radius: 50%;
   border: none;
-  background-color: transparent;
+  background-color: var(--color-base-200);
   cursor: pointer;
 }
+:root[data-theme='dark'] .details__btn__icon {
+  filter: invert();
+}
 .details__btn:hover {
-  background-color: hsl(0, 0%, 0%, 0.1);
+  filter: brightness(0.9);
 }
 .details__btn:active {
-  background-color: hsl(0, 0%, 0%, 0.2);
+  filter: brightness(0.8);
 }
 
 .badge {
   display: flex;
   flex-direction: row;
   align-items: center;
-  border: 2px solid var(--neutral);
+  border: 1px solid var(--color-base-content);
   border-radius: 16px;
   padding: 4px 8px;
   font-weight: 500;
@@ -83,6 +89,10 @@
   width: 16px;
   height: 16px;
 }
+:root[data-theme='dark'] .badge__icon {
+  filter: invert();
+}
+
 .badge__text {
   white-space: nowrap;
   overflow: hidden;
@@ -90,19 +100,22 @@
 }
 
 .badge--low {
-  border: 2px solid hsl(120, 61%, 45%);
-  background-color: limegreen;
-  color: white;
+  border: 1px solid var(--color-success-content);
+  background-color: var(--color-success);
+  color: var(--color-success-content);
+  font-weight: bold;
 }
 
 .badge--med {
-  border: 2px solid hsl(43, 74%, 44%);
-  background-color: goldenrod;
-  color: white;
+  border: 1px solid var(--color-warning-content);
+  background-color: var(--color-warning);
+  color: var(--color-warning-content);
+  font-weight: bold;
 }
 
 .badge--high {
-  border: 2px solid hsl(9, 100%, 59%);
-  background-color: tomato;
-  color: white;
+  border: 1px solid var(--color-error-content);
+  background-color: var(--color-error);
+  color: var(--color-error-content);
+  font-weight: bold;
 }

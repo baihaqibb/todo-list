@@ -1,6 +1,6 @@
 import './Header.css';
 import el from '../../utils/createElement.js';
-import notebookCheck from '../../assets/icons/notebook-check.svg';
+import notebookCheckOutline from '../../assets/icons/notebook-check-outline.svg';
 
 const Header = () => {
   return el(
@@ -9,9 +9,13 @@ const Header = () => {
     el(
       'div',
       { classList: ['logo'] },
-      el('img', { classList: ['logo__icon'], src: notebookCheck, alt: 'Logo' }),
+      el('img', {
+        classList: ['logo__icon'],
+        src: notebookCheckOutline,
+        alt: 'Logo',
+      }),
       el('div', {
-        classList: ['logo__text', 'primary'],
+        classList: ['logo__text', 'logo__text--primary'],
         text: 'Miaw',
       }),
       el('div', { classList: ['logo__text'], text: 'Todo' })

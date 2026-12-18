@@ -27,6 +27,7 @@ const build = () => {
       attr: {
         name: 'desc',
         rows: '3',
+        placeholder: 'Description goes here...',
       },
     }),
     dueDate: el('input', {

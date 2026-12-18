@@ -1,5 +1,5 @@
 .sidebar {
-  background-color: var(--bg-200);
+  background-color: var(--color-base-200);
   padding-top: 64px;
   box-shadow: 32px 0 64px hsl(0, 0%, 0%, 0.05);
 }
@@ -21,6 +21,7 @@
   gap: 8px;
   padding: 8px 16px;
   height: 42px;
+  background-color: var(--color-base-200);
 }
 
 .sidebar__button {
@@ -28,32 +29,33 @@
   justify-content: center;
   gap: 4px;
   width: 100%;
-  background-color: var(--bg-200);
+  background-color: var(--color-base-200);
 }
 
 .sidebar__item:hover,
 .sidebar__button:hover {
-  background-color: var(--bg-100);
+  filter: brightness(0.9);
 }
 .sidebar__item:active,
 .sidebar__button:active {
-  background-color: hsl(0, 0%, 80%);
+  filter: brightness(0.8);
 }
 
 .sidebar__item--current {
-  background-color: var(--primary);
+  background-color: var(--color-primary);
 }
 .sidebar__item--current:hover {
-  background-color: var(--primary-hover);
+  filter: brightness(0.9);
 }
 .sidebar__item--current:active {
-  background-color: var(--primary-active);
+  filter: brightness(0.8);
 }
 
 .sidebar__icon {
   max-height: 26px;
 }
-.sidebar__item--current .sidebar__icon {
+.sidebar__item--current .sidebar__icon,
+:root[data-theme='dark'] .sidebar__icon {
   filter: invert();
 }
 
@@ -70,7 +72,11 @@
 
 .sidebar__divider {
   margin: 16px;
-  border: 1px solid var(--neutral);
+  border: 1px solid
+    light-dark(
+      oklch(21% 0.006 285.885 / 0.25),
+      oklch(97.807% 0.029 256.847 / 0.25)
+    );
 }
 
 .sidebar__header {
