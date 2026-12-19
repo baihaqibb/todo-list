@@ -20,6 +20,11 @@ const TodoItem = (data, { selected } = {}) => {
   if (selected) classList.push('todo-item--selected');
   if (data.completed) classList.push('todo-item--checked');
 
+  const dueDateClassList = ['todo-item__info-text'];
+  const due = formatDue(data.dueDate);
+  if (due && due.split('d')[0] < 0 && !data.completed)
+    dueDateClassList.push('todo-item__info-text--danger');
+
   const projectName = data.projectId
     ? (getState().projects.find((p) => p.id === data.projectId)?.name ?? 'N/A')
     : 'N/A';
@@ -56,8 +61,8 @@ const TodoItem = (data, { selected } = {}) => {
           src: clockOutline,
         }),
         el('div', {
-          classList: ['todo-item__info-text'],
-          text: data.dueDate ? formatDue(data.dueDate) : 'N/A',
+          classList: dueDateClassList,
+          text: due ? due : 'N/A',
         })
       ),
       el(
