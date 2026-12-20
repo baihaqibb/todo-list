@@ -10,5 +10,9 @@ export default defineConfig([
     extends: ['js/recommended'],
     languageOptions: { globals: globals.browser },
   },
+  {
+    files: ['**/*.test.js', '__mocks__/**/*.js'],
+    languageOptions: { globals: globals.jest },
+  },
   eslintConfigPrettier,
 ]);
