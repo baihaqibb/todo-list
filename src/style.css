@@ -11,10 +11,6 @@
   font-weight: 700;
 }
 
-* {
-  font-family: Inter, Helvetica, sans-serif;
-}
-
 :root {
   color-scheme: light dark;
 
@@ -32,8 +28,8 @@
   --color-secondary: oklch(64% 0.222 41.116);
   --color-secondary-content: oklch(98% 0.016 73.684);
 
-  --color-accent: oklch(62% 0.265 303.9);
-  --color-accent-content: oklch(97% 0.014 308.299);
+  --color-accent: oklch(51% 0.262 276.966);
+  --color-accent-content: oklch(96% 0.018 272.314);
 
   --color-neutral: oklch(14% 0.005 285.823);
   --color-neutral-content: oklch(92% 0.004 286.32);
